@@ -1,0 +1,24 @@
+services:
+    database:
+        image: fouya/image-postgres-videojuegos:latest
+        container_name: videojuegos-database-container
+        networks:
+            - mi_red_bridge
+        ports:
+            - "5433:5432"
+    app:
+        image: fouya/image-spring-bibliotecavideojuegos:latest
+        container_name: videojuegos-app-container
+        depends_on:
+            - database
+        networks:
+            - mi_red_bridge
+        ports:
+            - "8081:8080"
+        environment:
+            DB_URL: jdbc:postgresql://videojuegos-database-container:5432/db_videojuegos
+            DB_USERNAME: fpaniagua
+            DB_PASSWORD: patata71
+networks:
+    mi_red_bridge:
+            driver: bridge

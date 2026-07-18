@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kevin-app
+  labels:
+    app: kevin-app
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: kevin-app
+  template:
+    metadata:
+      labels:
+        app: kevin-app
+    spec:
+      containers:
+        - name: kevin-app
+          image: kevothf/calculadora-simple
+          ports:
+          - containerPort: 8081
